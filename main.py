@@ -17,13 +17,23 @@ def artcode_i(s):
     Returns:
         list: la liste des tuples (caractère, nombre d'occurences)
     """
-    
-    # votre code ici
+    caracteres=[]
+    occurrences=[]
+    caracteres.append(s[0])
+    occurrences.append(1)
+    for i in range(1, len(s)):
+        caractere_courant = s[i]
+        if caractere_courant == caracteres[-1]:
+            occurrences[-1] += 1
+        else:
+            caracteres.append(caractere_courant)
+            occurrences.append(1)
 
-    return [ ]
+    return list(zip(caracteres, occurrences))
 
 
 def artcode_r(s):
+
     """retourne la liste de tuples encodant une chaîne de caractères passée en argument selon un algorithme récursif
 
     Args:
@@ -32,14 +42,23 @@ def artcode_r(s):
     Returns:
         list: la liste des tuples (caractère, nombre d'occurences)
     """
+    # votre code ici 
     
-    # votre code ici
+    if not s:
+       return []
+    premier_caractere = s[0]
+    compteur = 1
+    while compteur < len(s) and s[compteur]==premier_caractere:
+        compteur +=1
+    reste_encoded = artcode_r(s[compteur:])
+    return [(premier_caractere, compteur)] + reste_encoded
+
+    
 
     # cas de base
     # recherche nombre de caractères identiques au premier
     # appel récursif
 
-    return []
     
 
 #### Fonction principale
